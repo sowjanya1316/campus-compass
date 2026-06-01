@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Compass — Amrita Vishwa Vidyapeetham, Amaravati</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #8B1A2E;
+    --maroon-dark: #5C0F1D;
+    --maroon-light: #A82840;
+    --maroon-soft: #F9EEF0;
+    --gold: #D4A017;
+    --gold-light: #F0C040;
+    --gold-dark: #A07810;
+    --gold-bg: #FEF9EC;
+    --white: #FFFFFF;
+    --off-white: #FAFAFA;
+    --light-gray: #F4F4F4;
+    --border: #E8E0E2;
+    --text-dark: #1A0A0E;
+    --text-mid: #4A2530;
+    --text-muted: #7A5560;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text-dark); overflow-x: hidden; }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--maroon-dark);
+    color: rgba(255,255,255,0.75);
+    font-size: 0.72rem;
+    padding: 0.35rem 2rem;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+  .topbar span { color: var(--gold-light); font-weight: 600; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 200;
+    background: var(--maroon);
+    box-shadow: 0 2px 12px rgba(92,15,29,0.35);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 2rem;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 900;
+    color: var(--maroon-dark);
+    font-family: 'Merriweather', serif;
+  }
+  .nav-brand-text { color: white; }
+  .nav-brand-text .main { font-size: 0.95rem; font-weight: 600; display: block; }
+  .nav-brand-text .sub { font-size: 0.65rem; color: rgba(255,255,255,0.6); }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem; font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.12); color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 45%, #6B1525 100%);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 5rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(212,160,23,0.12) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(212,160,23,0.08) 0%, transparent 40%);
+  }
+  .hero-watermark {
+    position: absolute; font-size: 20rem; font-weight: 900; font-family: 'Merriweather', serif;
+    color: rgba(255,255,255,0.025); top: 50%; left: 50%;
+    transform: translate(-50%,-50%); pointer-events: none; user-select: none;
+    white-space: nowrap;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(212,160,23,0.18);
+    border: 1px solid rgba(212,160,23,0.4);
+    color: var(--gold-light);
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.45rem 1.2rem; border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero h1 {
+    font-family: 'Merriweather', serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--white); margin-bottom: 1.2rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 .accent { color: var(--gold-light); }
+  .hero-tagline {
+    font-size: 1.05rem; color: rgba(255,255,255,0.7);
+    max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 4rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-gold {
+    background: var(--gold); color: var(--maroon-dark);
+    padding: 0.9rem 2.2rem; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 700;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,160,23,0.3); }
+  .btn-outline {
+    background: transparent; color: white;
+    border: 2px solid rgba(255,255,255,0.4);
+    padding: 0.9rem 2.2rem; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat {
+    text-align: center;
+    border-left: 1px solid rgba(212,160,23,0.3);
+    padding-left: 2.5rem;
+  }
+  .stat:first-child { border-left: none; padding-left: 0; }
+  .stat-num {
+    font-family: 'Merriweather', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold-light); display: block;
+  }
+  .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1150px; margin: 0 auto; }
+  .alt-bg { background: var(--light-gray); }
+  .maroon-bg { background: var(--maroon); }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--maroon); border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.2rem; margin-bottom: 0.8rem;
+  }
+  .section-label.light { color: var(--gold-light); border-color: rgba(212,160,23,0.5); }
+  .section-title {
+    font-family: 'Merriweather', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    font-weight: 700; color: var(--maroon-dark); line-height: 1.2;
+  }
+  .section-title.light { color: var(--white); }
+  .section-desc { margin-top: 0.7rem; font-size: 1rem; color: var(--text-muted); max-width: 520px; line-height: 1.7; }
+  .section-desc.light { color: rgba(255,255,255,0.65); }
+  .section-header { margin-bottom: 3rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.8rem;
+    transition: all 0.3s;
+  }
+  .card:hover { box-shadow: 0 8px 32px rgba(139,26,46,0.1); border-color: rgba(139,26,46,0.2); transform: translateY(-3px); }
+  .card-accent {
+    border-top: 3px solid var(--maroon);
+  }
+  .card h3 {
+    font-family: 'Merriweather', serif;
+    font-size: 1.1rem; color: var(--maroon-dark);
+    margin-bottom: 0.8rem;
+  }
+  .card p, .card li { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; }
+  .card ul { padding-left: 1.2rem; }
+  .card ul li { margin-bottom: 0.4rem; }
+  .card-icon {
+    width: 46px; height: 46px;
+    background: var(--maroon-soft); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: var(--maroon); }
+  thead th { color: white; text-align: left; padding: 0.85rem 1rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--maroon-soft); }
+  tbody td { padding: 0.8rem 1rem; font-size: 0.875rem; color: var(--text-mid); }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block; padding: 0.18rem 0.6rem;
+    border-radius: 100px; font-size: 0.7rem; font-weight: 600;
+  }
+  .badge-gold { background: var(--gold-bg); color: var(--gold-dark); border: 1px solid rgba(212,160,23,0.3); }
+  .badge-maroon { background: var(--maroon-soft); color: var(--maroon); border: 1px solid rgba(139,26,46,0.2); }
+  .badge-green { background: #EAF4EE; color: #1E6B3C; border: 1px solid rgba(30,107,60,0.2); }
+  .badge-red { background: #FAEAEA; color: #9B1C1C; border: 1px solid rgba(155,28,28,0.2); }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    background: var(--gold-bg);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.2rem;
+    margin-top: 1.2rem;
+  }
+  .callout-label { font-size: 0.7rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+  .callout p { font-size: 0.875rem; color: var(--text-mid); line-height: 1.6; }
+  .callout-maroon {
+    background: var(--maroon-soft);
+    border-left: 4px solid var(--maroon);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.2rem;
+    margin-top: 1.2rem;
+  }
+  .callout-maroon .callout-label { color: var(--maroon); }
+  .callout-maroon p { font-size: 0.875rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* ── BRANCH CARDS ── */
+  .branch-card {
+    background: var(--white); border: 2px solid var(--border);
+    border-radius: 10px; padding: 1.2rem; text-align: center; transition: all 0.2s;
+  }
+  .branch-card:hover { border-color: var(--maroon); background: var(--maroon-soft); }
+  .branch-abbr {
+    font-family: 'Merriweather', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--maroon); display: block; margin-bottom: 0.3rem;
+  }
+  .branch-full { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+  /* ── CHECKLIST ── */
+  .check-list { list-style: none; padding: 0; }
+  .check-list li {
+    display: flex; align-items: flex-start; gap: 0.65rem;
+    padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+    font-size: 0.875rem; color: var(--text-mid); line-height: 1.5;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li .icon { flex-shrink: 0; margin-top: 0.1rem; font-size: 0.9rem; }
+  .do-list .icon { color: #1E6B3C; }
+  .dont-list .icon { color: #9B1C1C; }
+
+  /* ── TIMELINE ── */
+  .tl { padding-left: 1.8rem; border-left: 2px solid rgba(139,26,46,0.2); }
+  .tl-item { margin-bottom: 1.8rem; position: relative; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -2.3rem; top: 0.35rem;
+    width: 11px; height: 11px; background: var(--maroon); border-radius: 50%;
+    border: 2.5px solid var(--white); box-shadow: 0 0 0 1px var(--maroon);
+  }
+  .tl-time { font-size: 0.7rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.25rem; }
+  .tl-title { font-size: 0.95rem; font-weight: 600; color: var(--maroon-dark); margin-bottom: 0.25rem; }
+  .tl-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.55; }
+
+  /* ── CLUB CARD ── */
+  .club-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; transition: all 0.25s;
+    border-top: 3px solid transparent;
+  }
+  .club-card:hover { border-top-color: var(--maroon); box-shadow: 0 6px 24px rgba(139,26,46,0.1); }
+  .club-card.featured { border-top-color: var(--gold); background: var(--gold-bg); }
+  .club-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .club-emoji { font-size: 1.8rem; }
+  .club-name { font-size: 1rem; font-weight: 700; color: var(--maroon-dark); }
+  .club-type { font-size: 0.72rem; color: var(--text-muted); }
+  .club-card ul { padding-left: 1.1rem; }
+  .club-card li { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.35rem; line-height: 1.5; }
+
+  /* ── TOOL CARD ── */
+  .tool-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.1rem;
+    display: flex; align-items: center; gap: 0.9rem;
+    transition: all 0.2s;
+  }
+  .tool-card:hover { border-color: var(--maroon); box-shadow: 0 4px 16px rgba(139,26,46,0.08); }
+  .tool-icon { width: 40px; height: 40px; background: var(--maroon-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .tool-info { flex: 1; }
+  .tool-info h4 { font-size: 0.88rem; font-weight: 600; color: var(--maroon-dark); margin-bottom: 0.15rem; }
+  .tool-info p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+
+  /* ── FACILITY GRID ── */
+  .fac-item { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; text-align: center; }
+  .fac-item .fic { font-size: 1.8rem; display: block; margin-bottom: 0.4rem; }
+  .fac-item p { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+  /* ── SURVIVAL NUMBERS ── */
+  .surv-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem; }
+  .surv-num { font-family: 'Merriweather', serif; font-size: 2.8rem; font-weight: 700; color: rgba(139,26,46,0.12); line-height: 1; margin-bottom: 0.5rem; }
+  .surv-card h4 { font-size: 0.92rem; font-weight: 600; color: var(--maroon-dark); margin-bottom: 0.35rem; }
+  .surv-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--gold); overflow: hidden;
+    padding: 0.6rem 0;
+  }
+  .ticker-inner {
+    display: flex; gap: 3rem;
+    white-space: nowrap;
+    animation: scroll 28s linear infinite;
+  }
+  .ticker-inner span { font-size: 0.8rem; font-weight: 600; color: var(--maroon-dark); }
+  .ticker-inner span::before { content: '★  '; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── FAQ ── */
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+    padding: 1rem 0; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.92rem; font-weight: 600; color: var(--maroon-dark);
+  }
+  .faq-q .arrow { font-size: 1rem; color: var(--maroon); transition: transform 0.3s; }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .faq-a.open { max-height: 200px; }
+  .faq-a p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; padding-bottom: 1rem; }
+
+  /* ── WEEK TIMELINE ── */
+  .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+  .week-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; border-top: 3px solid var(--maroon); }
+  .week-label { font-size: 0.68rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .week-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--maroon-dark); margin-bottom: 0.5rem; }
+  .week-card ul { padding-left: 1.1rem; }
+  .week-card li { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.3rem; line-height: 1.4; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--maroon-dark); color: rgba(255,255,255,0.6); padding: 3.5rem 2rem 2rem; }
+  .footer-inner { max-width: 1150px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand .logo { font-family: 'Merriweather', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold-light); margin-bottom: 0.5rem; }
+  .footer-brand p { font-size: 0.82rem; line-height: 1.7; max-width: 260px; }
+  .footer-col h4 { font-size: 0.78rem; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.9rem; }
+  .footer-col ul { list-style: none; padding: 0; }
+  .footer-col li { margin-bottom: 0.5rem; }
+  .footer-col a { font-size: 0.82rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .dos-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2.2rem; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  🎓 Campus Compass — Your Complete Fresher Guide &nbsp;|&nbsp; <span>Amrita Vishwa Vidyapeetham, Amaravati</span> &nbsp;|&nbsp; Built for Batch July 2026
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand">
+      <div class="nav-logo-icon">CC</div>
+      <div class="nav-brand-text">
+        <span class="main">Campus Compass</span>
+        <span class="sub">Amrita Amaravati — Fresher Guide</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#academic">Academics</a></li>
+      <li><a href="#clubs">Clubs</a></li>
+      <li><a href="#campus">Campus Life</a></li>
+      <li><a href="#survival">Survival Kit</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-watermark">AVV</div>
+  <div class="hero-badge">🧭 Chakravyuha Technical Club Presents</div>
+  <h1>Welcome to <span class="accent">Amrita</span><br>Amaravati, Fresher!</h1>
+  <p class="hero-tagline">Everything you need to know before your first day — academics, hostel life, clubs, survival tips, and the tools that'll keep you ahead of the game.</p>
+  <div class="hero-cta">
+    <a href="#academic" class="btn-gold">Start Exploring 🎓</a>
+    <a href="#survival" class="btn-outline">Survival Kit ⚡</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">B.Tech Branches</span></div>
+    <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Active Clubs</span></div>
+    <div class="stat"><span class="stat-num">4000+</span><span class="stat-label">Students</span></div>
+    <div class="stat"><span class="stat-num">₹80.4L</span><span class="stat-label">Highest CTC</span></div>
+  </div>
+</section>
+
+<!-- QUICK TIPS TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span>Always carry your ID card</span>
+    <span>75% attendance is mandatory — track it on AUMS daily</span>
+    <span>Join Chakravyuha Technical Club for tech opportunities</span>
+    <span>NPTEL certifications earn extra credits</span>
+    <span>Start LeetCode from Semester 1</span>
+    <span>Lab records directly affect internal marks</span>
+    <span>Office hours = free one-on-one with professors</span>
+    <span>Back up all assignments to Google Drive</span>
+    <span>Always carry your ID card</span>
+    <span>75% attendance is mandatory — track it on AUMS daily</span>
+    <span>Join Chakravyuha Technical Club for tech opportunities</span>
+    <span>NPTEL certifications earn extra credits</span>
+    <span>Start LeetCode from Semester 1</span>
+    <span>Lab records directly affect internal marks</span>
+    <span>Office hours = free one-on-one with professors</span>
+    <span>Back up all assignments to Google Drive</span>
+  </div>
+</div>
+
+<!-- SECTION 2: ACADEMIC LIFE -->
+<section id="academic" class="alt-bg">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">02 · Academic Life</div>
+      <h2 class="section-title">Understanding Your Academic Journey</h2>
+      <p class="section-desc">Branches, class structure, attendance rules, exam patterns, and CGPA tips — know the rules before the game begins.</p>
+    </div>
+
+    <!-- Branches -->
+    <h3 style="font-family:'Merriweather',serif; font-size:1.1rem; color:var(--maroon-dark); margin-bottom:1rem;" class="fade-in">B.Tech Branches Available</h3>
+    <div class="grid-4 fade-in" style="margin-bottom:2.5rem;">
+      <div class="branch-card"><span class="branch-abbr">CSE</span><span class="branch-full">Computer Science & Engineering</span></div>
+      <div class="branch-card"><span class="branch-abbr">ECE</span><span class="branch-full">Electronics & Communication Engg.</span></div>
+      <div class="branch-card"><span class="branch-abbr">EEE</span><span class="branch-full">Electrical & Electronics Engg.</span></div>
+      <div class="branch-card"><span class="branch-abbr">ME</span><span class="branch-full">Mechanical Engineering</span></div>
+      <div class="branch-card"><span class="branch-abbr">CE</span><span class="branch-full">Civil Engineering</span></div>
+      <div class="branch-card"><span class="branch-abbr">CHE</span><span class="branch-full">Chemical Engineering</span></div>
+    </div>
+
+    <div class="grid-2 fade-in">
+      <!-- Class Structure -->
+      <div class="card card-accent">
+        <h3>📚 Class & Lab Structure</h3>
+        <div class="table-wrap" style="margin-top:0.8rem;">
+          <table>
+            <thead><tr><th>Component</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td>Theory Slots</td><td>50 min per class, 6–7 slots/day</td></tr>
+              <tr><td>Lab Sessions</td><td>3-hour blocks, 2–3 per week</td></tr>
+              <tr><td>Tutorial Hours</td><td>Weekly problem-solving sessions</td></tr>
+              <tr><td>Electives</td><td>Available from 3rd semester</td></tr>
+              <tr><td>Credits / Semester</td><td>Approx. 22–26 credits</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <div class="callout-label">💡 Tip</div>
+          <p>Never skip labs — lab records are checked by faculty and directly impact your CIA marks. Missing even 2 labs can hurt your grade.</p>
+        </div>
+      </div>
+
+      <!-- Attendance -->
+      <div class="card card-accent">
+        <h3>📋 Attendance Rules</h3>
+        <div class="table-wrap" style="margin-top:0.8rem;">
+          <table>
+            <thead><tr><th>Rule</th><th>What It Means</th></tr></thead>
+            <tbody>
+              <tr><td>Minimum Required</td><td><span class="badge badge-maroon">75% per subject</span></td></tr>
+              <tr><td>Below 75%</td><td>Barred from End Semester Exam</td></tr>
+              <tr><td>Medical Leave</td><td>Counted with valid certificate</td></tr>
+              <tr><td>OD (On Duty)</td><td>For events — attendance credited</td></tr>
+              <tr><td>Tracking Tool</td><td>AUMS portal — updated daily</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout" style="background:#FAEAEA; border-color:#9B1C1C;">
+          <div class="callout-label" style="color:#9B1C1C;">⚠️ Warning</div>
+          <p>The attendance trap is real. 5 absences in one subject can push you below 75%. Check AUMS <strong>every week</strong>, not at the end of semester.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Pattern -->
+    <div class="card fade-in" style="margin-top:1.5rem;">
+      <h3>📝 Exam Pattern — CIA + ESE</h3>
+      <div class="grid-2" style="margin-top:1rem; gap:1.5rem;">
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Exam</th><th>Marks</th><th>When</th></tr></thead>
+              <tbody>
+                <tr><td>CIA Test 1 (Continuous Internal Assessment)</td><td><span class="badge badge-maroon">50 marks</span></td><td>~Week 6</td></tr>
+                <tr><td>CIA Test 2</td><td><span class="badge badge-maroon">50 marks</span></td><td>~Week 12</td></tr>
+                <tr><td>ESE (End Semester Exam)</td><td><span class="badge badge-gold">100 marks</span></td><td>After Week 16</td></tr>
+                <tr><td>Assignments / Quizzes</td><td>20–30 marks</td><td>Continuous</td></tr>
+                <tr><td>Lab Internal + External</td><td>60 + 40 marks</td><td>Per lab subject</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.82rem; font-weight:700; color:var(--maroon); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.8rem;">🎯 CGPA Tips from Day 1</p>
+          <ul class="check-list do-list">
+            <li><span class="icon">✓</span>Start studying Week 1 — don't wait for exams</li>
+            <li><span class="icon">✓</span>CIA 1 & 2 carry 40–50% of your total grade</li>
+            <li><span class="icon">✓</span>Form a study group in your first two weeks</li>
+            <li><span class="icon">✓</span>Check marks on AUMS after every assessment</li>
+            <li><span class="icon">✓</span>Solve previous years' papers 10 days before exams</li>
+            <li><span class="icon">✓</span>Pick electives wisely — they affect your CGPA too</li>
+            <li><span class="icon">✓</span>Target 8.0+ CGPA from Sem 1 — harder to recover later</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: CLUBS -->
+<section id="clubs">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">03 · Clubs & Extracurriculars</div>
+      <h2 class="section-title">Life Beyond the Classroom</h2>
+      <p class="section-desc">Amrita Amaravati has a rich club culture. Here's your complete guide to the major clubs, how to join, and why each one matters.</p>
+    </div>
+
+    <div class="grid-3 fade-in">
+      <!-- Chakravyuha — Featured -->
+      <div class="club-card featured">
+        <div class="club-head">
+          <div class="club-emoji">⚙️</div>
+          <div>
+            <div class="club-name">Chakravyuha Technical Club</div>
+            <div class="club-type">⭐ Featured — Premier Tech Club</div>
+          </div>
+        </div>
+        <span class="badge badge-gold" style="margin-bottom:0.8rem; display:inline-block;">350+ Members Strong</span>
+        <ul>
+          <li>Competitive programming, hackathons & AI challenges</li>
+          <li>Hosts Campus Compass, CTFs, and inter-college tech fests</li>
+          <li>Workshops on DSA, Web Dev, ML, and System Design</li>
+          <li>Builds the next generation of tech leaders at Amrita</li>
+          <li><strong>How to join:</strong> Apply during orientation week — watch official WhatsApp groups for recruitment drives</li>
+          <li><strong>Why it matters:</strong> Best club for placements, internships, and real project experience</li>
+        </ul>
+      </div>
+
+      <div class="club-card">
+        <div class="club-head"><div class="club-emoji">🤖</div><div><div class="club-name">Robotics Club</div><div class="club-type">Engineering & Innovation</div></div></div>
+        <ul>
+          <li>Build robots for national competitions (Robocon, etc.)</li>
+          <li>Workshops on Arduino, Raspberry Pi, IoT, and automation</li>
+          <li>Work with both hardware and embedded software</li>
+          <li><strong>How to join:</strong> Technical test + project submission during recruitment</li>
+          <li><strong>Why it matters:</strong> Essential for ECE/EEE; stands out in core placements</li>
+        </ul>
+      </div>
+
+      <div class="club-card">
+        <div class="club-head"><div class="club-emoji">🎨</div><div><div class="club-name">Arts & Design Club</div><div class="club-type">Creative & Visual Arts</div></div></div>
+        <ul>
+          <li>Graphic design, poster making, digital art & UI/UX</li>
+          <li>Creates official college event creatives and merchandise</li>
+          <li>Canva, Figma, and Adobe suite workshops</li>
+          <li><strong>How to join:</strong> Portfolio submission or open audition</li>
+          <li><strong>Why it matters:</strong> Builds a creative portfolio; opens doors to design roles</li>
+        </ul>
+      </div>
+
+      <div class="club-card">
+        <div class="club-head"><div class="club-emoji">🎤</div><div><div class="club-name">Debate & Toastmasters</div><div class="club-type">Communication & Leadership</div></div></div>
+        <ul>
+          <li>Public speaking, parliamentary debate, MUN competitions</li>
+          <li>Regular structured speaking sessions and feedback rounds</li>
+          <li>Represents Amrita at national MUN and debate fests</li>
+          <li><strong>How to join:</strong> Open to all — walk in for first session!</li>
+          <li><strong>Why it matters:</strong> Communication = #1 soft skill for placements & life</li>
+        </ul>
+      </div>
+
+      <div class="club-card">
+        <div class="club-head"><div class="club-emoji">📸</div><div><div class="club-name">Photography Club</div><div class="club-type">Visual Storytelling</div></div></div>
+        <ul>
+          <li>Campus events coverage, photo walks, studio sessions</li>
+          <li>Workshops on DSLR, composition, and photo editing</li>
+          <li>Members get press passes to all college events</li>
+          <li><strong>How to join:</strong> Submit 5 best photos + short interview</li>
+          <li><strong>Why it matters:</strong> Build a visual portfolio; valuable for social media & content careers</li>
+        </ul>
+      </div>
+
+      <div class="club-card">
+        <div class="club-head"><div class="club-emoji">🌿</div><div><div class="club-name">NSS / Social Outreach</div><div class="club-type">Community Service</div></div></div>
+        <ul>
+          <li>Community drives, awareness campaigns, village visits</li>
+          <li>Earns OD hours credited toward academic profile</li>
+          <li>Annual camps, cleanliness & health awareness projects</li>
+          <li><strong>How to join:</strong> Open enrolment at semester start — no test required</li>
+          <li><strong>Why it matters:</strong> Adds social impact to your resume; earns academic credits</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout fade-in" style="margin-top:2rem; border-radius:0 12px 12px 0;">
+      <div class="callout-label">🔑 How to Join Any Club — Golden Window</div>
+      <p>Most clubs recruit during <strong>Orientation Week and the first 2–3 weeks of Semester 1</strong>. Follow Chakravyuha and other clubs on Instagram, join your batch WhatsApp groups on Day 1, and watch notice boards. Don't wait — recruitment windows close fast. Joining early = leadership roles by Year 3.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: CAMPUS & HOSTEL LIFE -->
+<section id="campus" class="alt-bg">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">04 · Campus & Hostel Life</div>
+      <h2 class="section-title">Your Daily Life at Amrita Amaravati</h2>
+      <p class="section-desc">A typical day, mess & food options, campus facilities, transport, and practical tips to settle in during your first week.</p>
+    </div>
+
+    <div class="grid-2 fade-in">
+      <!-- Daily Timeline -->
+      <div class="card card-accent">
+        <h3>🕐 A Typical Hostelite's Day</h3>
+        <div class="tl" style="margin-top:1.2rem;">
+          <div class="tl-item"><div class="tl-time">5:30 – 7:00 AM</div><div class="tl-title">Wake Up & Morning Freshen</div><div class="tl-desc">Mess opens at 6:30 AM. Eat before 7:45 AM — morning classes start at 8 sharp and you won't want to arrive on an empty stomach.</div></div>
+          <div class="tl-item"><div class="tl-time">8:00 AM – 1:00 PM</div><div class="tl-title">Morning Theory Classes & Labs</div><div class="tl-desc">3–4 class slots or a morning lab session (8–11 AM). Carry your student ID — required to enter some labs and the library.</div></div>
+          <div class="tl-item"><div class="tl-time">1:00 – 2:00 PM</div><div class="tl-title">Lunch Break</div><div class="tl-desc">Hostel mess or the main canteen. Canteen offers dosas, rice meals, noodles, and snacks. Biryani days are popular — arrive early!</div></div>
+          <div class="tl-item"><div class="tl-time">2:00 – 5:30 PM</div><div class="tl-title">Afternoon Classes / Afternoon Lab</div><div class="tl-desc">Lab sessions usually run here. Free slots are great for assignments, club work, or the library.</div></div>
+          <div class="tl-item"><div class="tl-time">5:30 – 7:30 PM</div><div class="tl-title">Sports, Clubs & Evening Wind-Down</div><div class="tl-desc">Sports ground opens for cricket, football, basketball, volleyball. Evening snacks at the canteen before 7 PM.</div></div>
+          <div class="tl-item"><div class="tl-time">7:30 – 10:00 PM</div><div class="tl-title">Dinner & Self-Study Hours</div><div class="tl-desc">Mess dinner closes by 8:30 PM. Hostel study room is available after dinner — use this time for assignments and revision.</div></div>
+          <div class="tl-item"><div class="tl-time">10:00 PM onward</div><div class="tl-title">Hostel Quiet Hours</div><div class="tl-desc">Warden rounds may happen. Keep noise down, lights optional. Respect your corridor mates — exams affect everyone.</div></div>
+        </div>
+      </div>
+
+      <div>
+        <!-- Food -->
+        <div class="card card-accent fade-in" style="margin-bottom:1.5rem;">
+          <h3>🍽️ Food & Mess Options</h3>
+          <div class="table-wrap" style="margin-top:0.8rem;">
+            <table>
+              <thead><tr><th>Place</th><th>Menu</th><th>Cost</th></tr></thead>
+              <tbody>
+                <tr><td>Hostel Mess</td><td>3 meals/day, South Indian + North Indian</td><td>Included in fee</td></tr>
+                <tr><td>Main Canteen</td><td>Dosas, rice, noodles, snacks, juices</td><td>₹30–₹80</td></tr>
+                <tr><td>Evening Stalls</td><td>Maggi, juice, bhel, snacks</td><td>₹20–₹50</td></tr>
+                <tr><td>Nearby Eateries</td><td>Biryani, fast food, restaurants</td><td>₹80–₹200</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <div class="callout-label">🍛 Mess Insider Tip</div>
+            <p>Mess quality varies by day — weekends usually have better spreads. Always carry biscuits or dry snacks for late-night study sessions when mess is closed.</p>
+          </div>
+        </div>
+
+        <!-- Facilities -->
+        <div class="fade-in">
+          <p style="font-size:0.8rem; font-weight:700; color:var(--maroon); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.8rem;">Campus Facilities</p>
+          <div class="grid-4">
+            <div class="fac-item"><span class="fic">🏋️</span><p>Gymnasium</p></div>
+            <div class="fac-item"><span class="fic">📚</span><p>Central Library</p></div>
+            <div class="fac-item"><span class="fic">🏏</span><p>Sports Ground</p></div>
+            <div class="fac-item"><span class="fic">🏥</span><p>Campus Hospital</p></div>
+            <div class="fac-item"><span class="fic">🛒</span><p>Stationery Store</p></div>
+            <div class="fac-item"><span class="fic">💈</span><p>Salon & Laundry</p></div>
+            <div class="fac-item"><span class="fic">🚌</span><p>Campus Bus</p></div>
+            <div class="fac-item"><span class="fic">📶</span><p>Campus Wi-Fi</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- First Week Tips -->
+    <div class="card fade-in" style="margin-top:2rem;">
+      <h3>🏠 Settling In — First Week Tips</h3>
+      <div class="grid-3" style="margin-top:1rem;">
+        <div class="callout" style="margin-top:0;">
+          <div class="callout-label">📦 What to Bring from Home</div>
+          <p>Bedsheet, pillow, bucket, mug, study lamp, extension cord, hangers, cupboard lock, umbrella/rain jacket (Amaravati gets heavy rains July–October), and a first-aid kit.</p>
+        </div>
+        <div class="callout" style="margin-top:0;">
+          <div class="callout-label">📱 Phone Setup on Day 1</div>
+          <p>Save your warden's number, hostel block admin contact, and department WhatsApp group. Register on AUMS portal and bookmark it. Download offline campus maps.</p>
+        </div>
+        <div class="callout" style="margin-top:0;">
+          <div class="callout-label">🤝 Making Friends Fast</div>
+          <p>Attend the full orientation program — that's where your first friend circle forms. Introduce yourself in the corridor on Day 1. Join the batch WhatsApp group as soon as it's shared.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- First Month Timeline -->
+    <h3 class="fade-in" style="font-family:'Merriweather',serif; font-size:1.1rem; color:var(--maroon-dark); margin:2.5rem 0 1rem;">📅 Your First Month — Week by Week</h3>
+    <div class="week-grid fade-in">
+      <div class="week-card"><div class="week-label">Week 1</div><h4>Orientation & Setup</h4><ul><li>Attend all orientation sessions</li><li>Register on AUMS portal</li><li>Set up hostel room</li><li>Join batch WhatsApp groups</li></ul></div>
+      <div class="week-card"><div class="week-label">Week 2</div><h4>Classes Begin</h4><ul><li>Attend every single class</li><li>Buy all required textbooks/notes</li><li>Get lab manuals ready</li><li>Watch club recruitment notices</li></ul></div>
+      <div class="week-card"><div class="week-label">Week 3</div><h4>Club Recruitment</h4><ul><li>Apply to 2–3 clubs of interest</li><li>Explore library and facilities</li><li>Form a study group</li><li>Start maintaining a planner</li></ul></div>
+      <div class="week-card"><div class="week-label">Week 4</div><h4>Find Your Rhythm</h4><ul><li>Check attendance on AUMS</li><li>First assignment deadlines</li><li>Settle into daily routine</li><li>Start LeetCode / NPTEL</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: SURVIVAL KIT -->
+<section id="survival">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">05 · Survival Kit</div>
+      <h2 class="section-title">Do's, Don'ts & Sanity Savers</h2>
+      <p class="section-desc">Common mistakes seniors made — listed here so you don't repeat them. Plus time management and mental health tips.</p>
+    </div>
+
+    <div class="dos-grid grid-2 fade-in">
+      <div class="card" style="border-top:3px solid #1E6B3C;">
+        <h3 style="color:#1E6B3C;">✅ Do's — Golden Rules</h3>
+        <ul class="check-list do-list" style="margin-top:0.8rem;">
+          <li><span class="icon">✓</span>Attend every class in Semester 1 without exception</li>
+          <li><span class="icon">✓</span>Get your AUMS login and check it every single day</li>
+          <li><span class="icon">✓</span>Join at least one club in the first month</li>
+          <li><span class="icon">✓</span>Maintain a digital or physical planner for all deadlines</li>
+          <li><span class="icon">✓</span>Ask seniors for previous year CAT question papers</li>
+          <li><span class="icon">✓</span>Talk to faculty during office hours when struggling</li>
+          <li><span class="icon">✓</span>Sleep 7+ hours — burnout hits hardest in Semester 2</li>
+          <li><span class="icon">✓</span>Back up every assignment to Google Drive before submitting</li>
+          <li><span class="icon">✓</span>Build your LinkedIn profile from Year 1</li>
+          <li><span class="icon">✓</span>Visit the library at least once a week</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid #9B1C1C;">
+        <h3 style="color:#9B1C1C;">❌ Don'ts — Avoid These</h3>
+        <ul class="check-list dont-list" style="margin-top:0.8rem;">
+          <li><span class="icon">✗</span>Don't bunk "just once" — it snowballs into a habit fast</li>
+          <li><span class="icon">✗</span>Don't ignore attendance until it's already at 74%</li>
+          <li><span class="icon">✗</span>Don't submit assignments at midnight with the wrong file</li>
+          <li><span class="icon">✗</span>Don't compare your CGPA obsessively with others</li>
+          <li><span class="icon">✗</span>Don't pull all-nighters before exams — counterproductive</li>
+          <li><span class="icon">✗</span>Don't spend all your monthly budget in the first week</li>
+          <li><span class="icon">✗</span>Don't neglect mental health — campus counsellors are confidential</li>
+          <li><span class="icon">✗</span>Don't skip lab records — they are checked and marked</li>
+          <li><span class="icon">✗</span>Don't ghost your parents — homesickness is real and okay</li>
+          <li><span class="icon">✗</span>Don't skip breakfast — focus in morning classes suffers</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Time Management -->
+    <h3 class="fade-in" style="font-family:'Merriweather',serif; font-size:1.1rem; color:var(--maroon-dark); margin:2.5rem 0 1rem;">⏰ Time Management Framework</h3>
+    <div class="grid-4 fade-in">
+      <div class="surv-card"><div class="surv-num">01</div><h4>Sunday Planning (30 min)</h4><p>Every Sunday, list all deadlines for the coming week. Assign specific study slots per subject. 30 minutes of planning saves 3 hours of panic.</p></div>
+      <div class="surv-card"><div class="surv-num">02</div><h4>The 2-Hour Rule</h4><p>Spend 2 hours each evening reviewing that day's notes. Don't let material pile up. This single habit puts you in the top 20% of your batch.</p></div>
+      <div class="surv-card"><div class="surv-num">03</div><h4>Pomodoro Technique</h4><p>25 minutes focused work + 5 min break. 4 cycles = 2 hours of deep work. Best for programming assignments and lab reports.</p></div>
+      <div class="surv-card"><div class="surv-num">04</div><h4>CAT Revision Window</h4><p>Start CIA revision 10 days before. Divide topics per day. Solve papers in last 3 days. No new topics 48 hours before the exam.</p></div>
+    </div>
+
+    <!-- Mental Health -->
+    <div class="card fade-in" style="margin-top:2rem; border-top:3px solid var(--maroon);">
+      <h3>🧠 Mental Health & Stress Management</h3>
+      <div class="grid-3" style="margin-top:1rem;">
+        <div class="callout-maroon" style="border-radius:10px;">
+          <div class="callout-label">🤝 Talk to Someone</div>
+          <p>Amrita has a campus counselling centre. Visits are completely confidential. Homesickness, exam anxiety, and peer pressure are normal — and help is available.</p>
+        </div>
+        <div class="callout-maroon" style="border-radius:10px;">
+          <div class="callout-label">⚽ Physical Activity Matters</div>
+          <p>30 minutes of sport or gym every alternate day drastically reduces stress. Endorphins are real. The campus has excellent sports facilities — use them.</p>
+        </div>
+        <div class="callout-maroon" style="border-radius:10px;">
+          <div class="callout-label">📵 Digital Detox</div>
+          <p>Designate phone-free study hours. Social media comparison is the #1 cause of unnecessary stress among freshers. Your journey is your own.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: TOOLS & RESOURCES -->
+<section id="tools" class="alt-bg">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">06 · Must-Have Tools & Resources</div>
+      <h2 class="section-title">Your Digital Toolkit for 4 Years</h2>
+      <p class="section-desc">Apps, platforms, and websites every CSE fresher should know — from Day 1 to Placement Day.</p>
+    </div>
+
+    <div class="grid-2 fade-in">
+      <!-- Apps -->
+      <div>
+        <p style="font-size:0.78rem; font-weight:700; color:var(--maroon); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:0.9rem;">📱 Must-Have Apps</p>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <div class="tool-card"><div class="tool-icon">🎓</div><div class="tool-info"><h4>AUMS Portal</h4><p>Check attendance, marks, timetable, fee receipts daily.</p></div><span class="badge badge-maroon">Must Have</span></div>
+          <div class="tool-card"><div class="tool-icon">💻</div><div class="tool-info"><h4>VS Code</h4><p>Best code editor. Install Python, C++, Java extensions on Day 1.</p></div><span class="badge badge-green">Free</span></div>
+          <div class="tool-card"><div class="tool-icon">☁️</div><div class="tool-info"><h4>Google Drive + Docs</h4><p>Store all assignments, notes, lab reports. Never lose work again.</p></div><span class="badge badge-green">Free</span></div>
+          <div class="tool-card"><div class="tool-icon">🐙</div><div class="tool-info"><h4>GitHub</h4><p>Version control for all projects. Start your profile from Sem 1.</p></div><span class="badge badge-green">Free</span></div>
+          <div class="tool-card"><div class="tool-icon">📖</div><div class="tool-info"><h4>Notion</h4><p>All-in-one notes, deadlines, and project organiser.</p></div><span class="badge badge-green">Free</span></div>
+          <div class="tool-card"><div class="tool-icon">🤖</div><div class="tool-info"><h4>Claude / ChatGPT</h4><p>AI tools for concept understanding, code debugging, and reports.</p></div><span class="badge badge-green">Free</span></div>
+        </div>
+      </div>
+
+      <!-- Websites -->
+      <div>
+        <p style="font-size:0.78rem; font-weight:700; color:var(--maroon); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:0.9rem;">🌐 Essential Websites</p>
+        <div class="card card-accent">
+          <p style="font-size:0.78rem; font-weight:700; color:var(--gold-dark); margin-bottom:0.6rem;">LEARNING PLATFORMS</p>
+          <ul class="check-list do-list" style="margin-bottom:1rem;">
+            <li><span class="icon">→</span><a href="https://nptel.ac.in" target="_blank" style="color:var(--maroon-dark); font-weight:600;">NPTEL</a> — Free certifications that earn college credits</li>
+            <li><span class="icon">→</span><a href="https://geeksforgeeks.org" target="_blank" style="color:var(--maroon-dark); font-weight:600;">GeeksforGeeks</a> — DSA, algorithms, CS fundamentals</li>
+            <li><span class="icon">→</span><a href="https://roadmap.sh" target="_blank" style="color:var(--maroon-dark); font-weight:600;">roadmap.sh</a> — Career roadmaps for every tech role</li>
+          </ul>
+          <p style="font-size:0.78rem; font-weight:700; color:var(--gold-dark); margin-bottom:0.6rem;">CODING PRACTICE</p>
+          <ul class="check-list do-list" style="margin-bottom:1rem;">
+            <li><span class="icon">→</span><a href="https://leetcode.com" target="_blank" style="color:var(--maroon-dark); font-weight:600;">LeetCode</a> — Interview prep; start from Sem 1</li>
+            <li><span class="icon">→</span><a href="https://codeforces.com" target="_blank" style="color:var(--maroon-dark); font-weight:600;">Codeforces</a> — Competitive programming contests</li>
+            <li><span class="icon">→</span><a href="https://hackerrank.com" target="_blank" style="color:var(--maroon-dark); font-weight:600;">HackerRank</a> — Skill certifications recruiters check</li>
+          </ul>
+          <p style="font-size:0.78rem; font-weight:700; color:var(--gold-dark); margin-bottom:0.6rem;">PROJECTS & CAREER</p>
+          <ul class="check-list do-list">
+            <li><span class="icon">→</span><a href="https://github.com" target="_blank" style="color:var(--maroon-dark); font-weight:600;">GitHub</a> — Portfolio, open source, version control</li>
+            <li><span class="icon">→</span><a href="https://internshala.com" target="_blank" style="color:var(--maroon-dark); font-weight:600;">Internshala</a> — Internships for college students</li>
+            <li><span class="icon">→</span><a href="https://unstop.com" target="_blank" style="color:var(--maroon-dark); font-weight:600;">Unstop</a> — Competitions, hackathons & jobs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- College Portals -->
+    <div class="card fade-in" style="margin-top:2rem; border-top:3px solid var(--gold);">
+      <h3>🏛️ Important College Portals & Links</h3>
+      <div class="grid-4" style="margin-top:1rem;">
+        <div class="tool-card"><div class="tool-icon">🎓</div><div class="tool-info"><h4>AUMS — ERP Portal</h4><p><a href="https://aums.amrita.edu" target="_blank" style="color:var(--maroon); font-size:0.75rem;">aums.amrita.edu</a></p></div></div>
+        <div class="tool-card"><div class="tool-icon">🌐</div><div class="tool-info"><h4>Amrita Official Site</h4><p><a href="https://amrita.edu" target="_blank" style="color:var(--maroon); font-size:0.75rem;">amrita.edu</a></p></div></div>
+        <div class="tool-card"><div class="tool-icon">📋</div><div class="tool-info"><h4>AEEE Admissions</h4><p><a href="https://aeee.amrita.edu" target="_blank" style="color:var(--maroon); font-size:0.75rem;">aeee.amrita.edu</a></p></div></div>
+        <div class="tool-card"><div class="tool-icon">💼</div><div class="tool-info"><h4>Placements Info</h4><p><a href="https://amrita.edu/placements" target="_blank" style="color:var(--maroon); font-size:0.75rem;">amrita.edu/placements</a></p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">Bonus · FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-desc">The questions every fresher asks — answered honestly.</p>
+    </div>
+    <div class="grid-2 fade-in">
+      <div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What happens if my attendance falls below 75%? <span class="arrow">▼</span></button>
+          <div class="faq-a"><p>You will be barred from writing the End Semester Exam (ESE) for that subject. This means you'll fail the subject regardless of your CIA marks. There is no shortcut — 75% is the hard minimum. Track your attendance on AUMS weekly, not monthly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Is hostel mandatory for all freshers? <span class="arrow">▼</span></button>
+          <div class="faq-a"><p>Most B.Tech freshers from outside Amaravati opt for hostel accommodation. Day scholar options exist if you live locally. Hostel is highly recommended in Year 1 for the community experience, easier attendance management, and access to study groups.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">When should I start competitive programming? <span class="arrow">▼</span></button>
+          <div class="faq-a"><p>Start in Semester 1 itself — even 30 minutes per day makes a massive difference by Year 3. LeetCode easy problems first, then Codeforces. Your placement story in Year 3 is largely built by what you do in Year 1. Don't wait.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How do I get internships in Year 2? <span class="arrow">▼</span></button>
+          <div class="faq-a"><p>Build your GitHub profile and LinkedIn from Sem 1. Join Chakravyuha for real project experience. Apply on Internshala and Unstop from Semester 3. A CGPA above 7.5 + one live GitHub project is usually enough to get calls by Year 2.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What are NPTEL courses and should I do them? <span class="arrow">▼</span></button>
+          <div class="faq-a"><p>NPTEL (National Programme on Technology Enhanced Learning) offers free online courses by IIT and IISc professors. Completing them earns extra academic credits at Amrita. Aim for at least one NPTEL course per semester — they look excellent on your resume too.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Is the food at the hostel mess good? <span class="arrow">▼</span></button>
+          <div class="faq-a"><p>Mess food quality varies by day and season — weekends often have better spreads. The canteen is a solid backup with a wider menu. Most students supplement with snacks, instant noodles, or nearby eateries. Carry dry snacks for late-night study sessions.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Can I switch branches after Year 1? <span class="arrow">▼</span></button>
+          <div class="faq-a"><p>Branch change is possible at Amrita subject to CGPA requirements and seat availability in the desired branch. A CGPA of 9.0+ is generally required. It is competitive and not guaranteed — focus on doing well regardless of whether you want to switch.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What should I carry on the very first day? <span class="arrow">▼</span></button>
+          <div class="faq-a"><p>All original certificates + photocopies (10th, 12th marksheets, transfer certificate, ID proof), passport photos (at least 10), student ID once issued, bedsheet/pillow, basic toiletries, an umbrella (July = monsoon season in Amaravati), and a good attitude!</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">🧭 Campus Compass</div>
+        <p>Your complete guide to Amrita Vishwa Vidyapeetham, Amaravati — built for the incoming batch of July 2026. Real information. Real impact.</p>
+        <p style="margin-top:0.8rem; font-size:0.78rem; color:rgba(255,255,255,0.35);">Built by Chakravyuha Technical Club using free AI tools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#academic">Academic Life</a></li>
+          <li><a href="#clubs">Clubs</a></li>
+          <li><a href="#campus">Campus Life</a></li>
+          <li><a href="#survival">Survival Kit</a></li>
+          <li><a href="#tools">Tools & Resources</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>College Portals</h4>
+        <ul>
+          <li><a href="https://aums.amrita.edu" target="_blank">AUMS Portal (ERP)</a></li>
+          <li><a href="https://amrita.edu" target="_blank">Official Website</a></li>
+          <li><a href="https://aeee.amrita.edu" target="_blank">AEEE Admissions</a></li>
+          <li><a href="https://nptel.ac.in" target="_blank">NPTEL Courses</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:btech@amrita.edu">btech@amrita.edu</a></li>
+          <li><a href="tel:9585592255">+91 9585592255</a></li>
+          <li><a href="https://unstop.com" target="_blank">Unstop — Challenge Page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Campus Compass — Campus Compass: Build with AI Challenge by Chakravyuha Technical Club, Amrita Vishwa Vidyapeetham, Amaravati. Content is AI-assisted and intended as a fresher guide. Verify critical information via official college channels.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const ans = btn.nextElementSibling;
+    const arrow = btn.querySelector('.arrow');
+    const isOpen = ans.classList.contains('open');
+    document.querySelectorAll('.faq-a.open').forEach(el => {
+      el.classList.remove('open');
+      el.previousElementSibling.querySelector('.arrow').textContent = '▼';
+    });
+    if (!isOpen) {
+      ans.classList.add('open');
+      arrow.textContent = '▲';
+    }
+  }
+</script>
+
+</body>
+</html>
